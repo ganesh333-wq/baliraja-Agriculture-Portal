@@ -17,6 +17,28 @@ A smart agriculture platform built using **Python Flask**, integrating machine l
 
 ***
 
+## 🏠 Home Page
+![Home](Output/1.png)
+
+## 🛠 Our Services
+![Services](Output/2.png)
+
+## ℹ️ About Us
+![About Us](Output/3.png)
+
+## 🌱 Crop Recommendation Page
+![Crop Recommendation](Output/4.png)
+
+## 🌿 Fertilizer Recommendation Page
+![Fertilizer](Output/5.png)
+
+## 🌾 Disease Prediction Page
+![Disease Prediction](Output/6.png)
+
+## 📊 Sample Plant Disease Dataset
+![Plant Disease](Output/7.png)
+
+
 ## 📁 Project Structure
 
 | File/Folder         | Purpose                                                       |
