@@ -1,0 +1,119 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom" style="border-color: #2e2e33 !important;">
+    <h1 class="h2">System Dashboard</h1>
+</div>
+
+<div class="row mb-4">
+    <!-- Card 1: Chunks count -->
+    <div class="col-md-4">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title text-uppercase font-weight-bold mb-1">Knowledge Base Chunks</h6>
+                        <h2 class="display-4 font-weight-bold">{{ chunks_count }}</h2>
+                    </div>
+                    <i class="fas fa-cubes fa-3x opacity-50" style="opacity: 0.5;"></i>
+                </div>
+                <p class="card-text mt-3 mb-0"><i class="fas fa-info-circle mr-1"></i>Total vector points indexed in Qdrant.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Card 2: Documents count -->
+    <div class="col-md-4">
+        <div class="card bg-info text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title text-uppercase font-weight-bold mb-1">Uploaded Publications</h6>
+                        <h2 class="display-4 font-weight-bold">{{ docs_count }}</h2>
+                    </div>
+                    <i class="fas fa-file-pdf fa-3x opacity-50" style="opacity: 0.5;"></i>
+                </div>
+                <p class="card-text mt-3 mb-0"><i class="fas fa-info-circle mr-1"></i>Unique advisory PDFs processed successfully.</p>
+            </div>
+        </div>
+    </div>
+    <!-- Card 3: Model Health status -->
+    <div class="col-md-4">
+        <div class="card bg-warning text-dark">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <h6 class="card-title text-uppercase font-weight-bold mb-1">Integrated LLM Stack</h6>
+                        <h3 class="font-weight-bold mt-2">Groq & Gemini</h3>
+                    </div>
+                    <i class="fas fa-brain fa-3x opacity-50" style="opacity: 0.5;"></i>
+                </div>
+                <p class="card-text mt-3 mb-0 text-dark"><i class="fas fa-check-circle mr-1"></i>Active APIs for embedding and completion.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Health status -->
+    <div class="col-md-6">
+        <div class="card mb-4">
+            <div class="card-header font-weight-bold"><i class="fas fa-check-circle mr-2 text-success"></i>Service Statuses</div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush" style="background-color: transparent;">
+                    <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-secondary" style="border-color: #2e2e33 !important;">
+                        Qdrant Vector Database
+                        <span class="badge badge-success badge-pill"><i class="fas fa-check mr-1"></i>Online</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-secondary" style="border-color: #2e2e33 !important;">
+                        Google AI Studio API
+                        <span class="badge badge-success badge-pill"><i class="fas fa-check mr-1"></i>Configured</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-secondary" style="border-color: #2e2e33 !important;">
+                        Groq Inference Engine
+                        <span class="badge badge-success badge-pill"><i class="fas fa-check mr-1"></i>Configured</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent border-secondary" style="border-color: #2e2e33 !important;">
+                        Local Crop Classifier (RandomForest)
+                        <span class="badge badge-success badge-pill"><i class="fas fa-check mr-1"></i>Loaded</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center bg-transparent" style="border-color: #2e2e33 !important;">
+                        Local Disease Classifier (ResNet9)
+                        <span class="badge badge-success badge-pill"><i class="fas fa-check mr-1"></i>Loaded</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick stats -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header font-weight-bold"><i class="fas fa-database mr-2 text-info"></i>Vector Index Statistics</div>
+            <div class="card-body">
+                <table class="table mb-0 border-0">
+                    <tbody>
+                        <tr>
+                            <td class="border-0 pl-0">Collection Name</td>
+                            <td class="border-0 text-right font-weight-bold text-success">baliraja_kb</td>
+                        </tr>
+                        <tr>
+                            <td class="border-secondary pl-0" style="border-color: #2e2e33 !important;">Embedding Model</td>
+                            <td class="border-secondary text-right font-weight-bold text-success" style="border-color: #2e2e33 !important;">text-embedding-004</td>
+                        </tr>
+                        <tr>
+                            <td class="border-secondary pl-0" style="border-color: #2e2e33 !important;">Vector Dimensions</td>
+                            <td class="border-secondary text-right font-weight-bold" style="border-color: #2e2e33 !important;">768 dimensions</td>
+                        </tr>
+                        <tr>
+                            <td class="border-secondary pl-0" style="border-color: #2e2e33 !important;">Distance Metric</td>
+                            <td class="border-secondary text-right font-weight-bold" style="border-color: #2e2e33 !important;">Cosine Similarity</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Python caching
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Environment Variables and secrets
+.env
+.env.local
+
+# IDEs & System files
+.DS_Store
+.idea/
+.vscode/
+
+# Temporary and upload directories
+uploads/
+tmp/
+*.log
+
+frontend/node_modules/
+node_modules/

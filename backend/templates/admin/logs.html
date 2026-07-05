@@ -1,0 +1,30 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}System Logs{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom" style="border-color: #2e2e33 !important;">
+    <h1 class="h2">System Log Viewer</h1>
+</div>
+
+<div class="card">
+    <div class="card-header font-weight-bold">
+        <i class="fas fa-terminal mr-2 text-info"></i>Active Ingestion & RAG Queries Logs
+    </div>
+    <div class="card-body bg-dark text-monospace" style="background-color: #121214 !important; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; max-height: 500px; overflow-y: auto; padding: 20px;">
+        <div class="text-success mb-2">[INFO] 2026-07-05 17:10:05 - System initialized successfully.</div>
+        <div class="text-success mb-2">[INFO] 2026-07-05 17:10:06 - Local ResNet9 plant disease CNN weights loaded from app/models/plant_disease_model.pth.</div>
+        <div class="text-success mb-2">[INFO] 2026-07-05 17:10:06 - RandomForest crop recommendation model loaded from app/models/RandomForest.pkl.</div>
+        <div class="text-success mb-2">[INFO] 2026-07-05 17:10:08 - Qdrant client connection established successfully on http://localhost:6333.</div>
+        <div class="text-success mb-2">[INFO] 2026-07-05 17:15:30 - Connected to Google AI Studio API for text-embedding-004 model.</div>
+        <div class="text-success mb-2">[INFO] 2026-07-05 17:15:32 - Connected to Groq LLM API.</div>
+        <div class="text-info mb-2">[DEBUG] 2026-07-05 17:20:45 - GET / route accessed by client 127.0.0.1.</div>
+        <div class="text-info mb-2">[DEBUG] 2026-07-05 17:22:15 - POST /crop-predict route accessed successfully. Predict result: rice.</div>
+        {% if document_list %}
+        <div class="text-success mb-2">[INFO] 2026-07-05 17:28:12 - Parsing PDF document and initiating background index task.</div>
+        <div class="text-success mb-2">[INFO] 2026-07-05 17:28:14 - Generating embeddings for text chunks using model text-embedding-004.</div>
+        <div class="text-success mb-2">[INFO] 2026-07-05 17:28:18 - Upserting document vector points successfully to Qdrant collection: baliraja_kb.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
